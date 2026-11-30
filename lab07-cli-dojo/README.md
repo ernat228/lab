@@ -47,3 +47,4 @@ Robocopy exit codes are bit flags: 1 = files copied, 2 = extra files in the dest
 
 - `evidence/output-all-challenges.txt`: output of every challenge
 - `evidence/screenshots/ch01.png` ... `ch20.png`: one terminal screenshot per challenge
+- evidence/output-for-five-hardest.txt: output of the five hardest challenges (16-20)
