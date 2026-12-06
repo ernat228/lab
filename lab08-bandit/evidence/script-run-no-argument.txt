@@ -1,3 +1,2 @@
-$ ./scripts/bandit.sh
 Usage: ./scripts/bandit.sh <level>
 exit code: 1
