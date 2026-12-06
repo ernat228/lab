@@ -1,5 +1,0 @@
-$ ./lab08-bandit/scripts/bandit.sh
-Usage: ./lab08-bandit/scripts/bandit.sh <level>
-
-$ ./lab08-bandit/scripts/bandit.sh abc
-Error: level must be an integer between 0 and 34.

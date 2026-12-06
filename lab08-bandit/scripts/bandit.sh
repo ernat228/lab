@@ -8,7 +8,7 @@ fi
 
 level="$1"
 
-if [[ ! "$level" =~ ^[0-9]+$ ]] || (( level < 0 || level > 34 )); then
+if [[ ! "$level" =~ ^[0-9]+$ ]] || (( 10#$level > 34 )); then
   echo "Error: level must be an integer between 0 and 34." >&2
   exit 1
 fi
