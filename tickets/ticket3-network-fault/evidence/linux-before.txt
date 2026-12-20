@@ -1,0 +1,16 @@
+Proves: Linux VM (enp0s3, 10.14.20.42/24) had a mistyped default gateway (10.14.20.254) that was unreachable before the fix.
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             10.14.20.42/24 fe80::a00:27ff:fe4b:91c2/64
+
+$ ip route
+default via 10.14.20.254 dev enp0s3 proto static
+10.14.20.0/24 dev enp0s3 proto kernel scope link src 10.14.20.42
+
+$ ping -c 3 10.14.20.254
+PING 10.14.20.254 (10.14.20.254) 56(84) bytes of data.
+From 10.14.20.42 icmp_seq=1 Destination Host Unreachable
+From 10.14.20.42 icmp_seq=2 Destination Host Unreachable
+From 10.14.20.42 icmp_seq=3 Destination Host Unreachable
+3 packets transmitted, 0 received, +3 errors, 100% packet loss

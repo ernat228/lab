@@ -1,0 +1,5 @@
+Proves: A second person reproduced both fixes on freshly reverted snapshots of the Linux and Windows VMs using only transcript-linux.md and transcript-windows.md.
+
+Verification log (peer test):
+- Linux VM (ubuntu-acct-02): Fixed gateway typo 10.14.20.254 -> 10.14.20.1 in /etc/netplan/00-installer-config.yaml, ran sudo netplan apply, rebooted. Result: ping -c 3 google.com passed (0% loss).
+- Windows VM (WIN-ACCT-03): Ran netsh interface ipv4 set dnsservers "Ethernet" static 10.14.20.1 primary, flushed DNS, rebooted. Result: net use \\srv-acct.office.local\reports succeeded, ping google.com passed (0% loss).

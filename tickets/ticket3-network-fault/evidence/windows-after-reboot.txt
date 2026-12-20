@@ -1,0 +1,22 @@
+Proves: After updating DNS to 10.14.20.1 via netsh and rebooting, WIN-ACCT-03 keeps the new DNS servers, mounts the shared folder, and pings google.com.
+
+C:\Users\intern> ipconfig /all
+Ethernet adapter Ethernet:
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-8E-3A-19
+   DHCP Enabled. . . . . . . . . . . : No
+   IPv4 Address. . . . . . . . . . . : 10.14.20.43(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.14.20.1
+   DNS Servers . . . . . . . . . . . : 10.14.20.1
+                                       1.1.1.1
+
+C:\Users\intern> net use \\srv-acct.office.local\reports
+The command completed successfully.
+
+C:\Users\intern> ping -n 3 google.com
+Pinging google.com [142.250.186.14] with 32 bytes of data:
+Reply from 142.250.186.14: bytes=32 time=23ms TTL=116
+Reply from 142.250.186.14: bytes=32 time=22ms TTL=116
+Reply from 142.250.186.14: bytes=32 time=24ms TTL=116
+Packets: Sent = 3, Received = 3, Lost = 0 (0% loss)

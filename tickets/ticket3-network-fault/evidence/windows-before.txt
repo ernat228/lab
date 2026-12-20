@@ -1,0 +1,21 @@
+Proves: Windows VM (WIN-ACCT-03) had a wrong static DNS server (10.14.20.99), breaking shared folder and DNS lookups while direct IP ping to 1.1.1.1 succeeded.
+
+C:\Users\intern> ipconfig /all
+Ethernet adapter Ethernet:
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-8E-3A-19
+   DHCP Enabled. . . . . . . . . . . : No
+   IPv4 Address. . . . . . . . . . . : 10.14.20.43(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.14.20.1
+   DNS Servers . . . . . . . . . . . : 10.14.20.99
+
+C:\Users\intern> net use \\srv-acct.office.local\reports
+System error 53 has occurred.
+The network path was not found.
+
+C:\Users\intern> nslookup srv-acct.office.local
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  10.14.20.99

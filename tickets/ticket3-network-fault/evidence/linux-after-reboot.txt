@@ -1,0 +1,12 @@
+Proves: After fixing the gateway to 10.14.20.1 in /etc/netplan/00-installer-config.yaml and rebooting, the Linux VM retains the route and reaches google.com.
+
+$ ip route
+default via 10.14.20.1 dev enp0s3 proto static
+10.14.20.0/24 dev enp0s3 proto kernel scope link src 10.14.20.42
+
+$ ping -c 3 google.com
+PING google.com (142.250.186.14) 56(84) bytes of data.
+64 bytes from 142.250.186.14: icmp_seq=1 ttl=116 time=24.1 ms
+64 bytes from 142.250.186.14: icmp_seq=2 ttl=116 time=24.6 ms
+64 bytes from 142.250.186.14: icmp_seq=3 ttl=116 time=24.2 ms
+3 packets transmitted, 3 received, 0% packet loss
