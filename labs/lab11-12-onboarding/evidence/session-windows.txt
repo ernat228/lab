@@ -1,0 +1,183 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261228150652
+Имя пользователя: ERNATSERIKBAY\ernat
+Запуск от имени пользователя: ERNATSERIKBAY\ernat
+Имя конфигурации: 
+Компьютер: ERNATSERIKBAY (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 876
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл evidence\session-windows.txt
+
+ИМЯ
+    C:\Users\ernat\lab\labs\lab11-12-onboarding\scripts\tool.ps1
+
+ОПИСАНИЕ
+    Small administrative tool for system status and employee onboarding.
+
+
+    -------------------------- ПРИМЕР 1 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Disk
+
+    Displays free and used space on all FileSystem drives.
+
+
+
+
+    -------------------------- ПРИМЕР 2 --------------------------
+
+    PS C:\>.\tool.ps1 -Action Check -UserName dabenova
+
+    Displays account information and group memberships for user dabenova.
+
+
+
+
+    -------------------------- ПРИМЕР 3 --------------------------
+
+    PS C:\>.\tool.ps1 -Action NewUser -UserName dabenova
+
+    Creates local user dabenova in Users and staff groups (requires Administrator).
+
+
+
+
+
+=== Admin Tool ===
+1) Disk    - Disk usage
+2) Users   - Who is logged on
+3) Check   - Show one account and its groups
+4) NewUser - Onboard a new employee
+tool.ps1: '.\scripts\tool.ps1 -Action Disk' is not an entry. Use Disk, Users, Check or NewUser.
+
+
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Users
+ ПОЛЬЗОВАТЕЛЬ          СЕАНС              ID  СТАТУС  БЕЗДЕЙСТВ. ВРЕМЯ ВХОДА
+>ernat                 console             1  Активно   отсутствует 25.12.2026 14:39
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName ernat
+Имя пользователя                       ernat
+Полное имя                             Seik Ernat
+Комментарий
+Комментарий пользователя
+Код страны или региона                 000 (Стандартный системный)
+Учетная запись активна                 Yes
+Учетная запись просрочена              Никогда
+
+Последний пароль задан                 03.12.2025 14:53:46
+Действие пароля завершается            Никогда
+Пароль допускает изменение             03.12.2025 14:53:46
+Требуется пароль                       Yes
+Пользователь может изменить пароль     Yes
+
+Разрешенные рабочие станции            Все
+Сценарий входа
+Конфигурация пользователя
+Основной каталог
+Последний вход                         Никогда
+
+Разрешенные часы входа                 Все
+
+Членство в локальных группах           *Администраторы
+                                       *Пользователи
+Членство в глобальных группах          *Отсутствует
+Команда выполнена успешно.
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action dsk; "exit=$LASTEXITCODE"
+tool.ps1: 'dsk' is not an entry. Use Disk, Users, Check or NewUser.
+exit=2
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check; "exit=$LASTEXITCODE"
+tool.ps1: give a user name, for example: .\tool.ps1 -Action Check -UserName dabenova
+exit=2
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName 1x; "exit=$LASTEXITCODE"
+tool.ps1: user name must be 3-16 lowercase letters or digits, got '1x'
+exit=2
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName dabenova
+Не найдено имя пользователя.
+
+Для вызова дополнительной справки наберите NET HELPMSG 2221.
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action NewUser -UserName dabenova
+tool.ps1: account 'dabenova' created successfully
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Check -UserName dabenova
+Имя пользователя                       dabenova
+Полное имя
+Комментарий
+Комментарий пользователя
+Код страны или региона                 000 (Стандартный системный)
+Учетная запись активна                 Yes
+Учетная запись просрочена              Никогда
+
+Последний пароль задан                 28.12.2026 15:07:06
+Действие пароля завершается            08.02.2027 15:07:06
+Пароль допускает изменение             28.12.2026 15:07:06
+Требуется пароль                       No
+Пользователь может изменить пароль     Yes
+
+Разрешенные рабочие станции            Все
+Сценарий входа
+Конфигурация пользователя
+Основной каталог
+Последний вход                         Никогда
+
+Разрешенные часы входа                 Все
+
+Членство в локальных группах           *staff
+                                       *Пользователи
+Членство в глобальных группах          *Отсутствует
+Команда выполнена успешно.
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action NewUser -UserName dabenova; "exit=$LASTEXITCODE"
+tool.ps1: account 'dabenova' already exists - nothing changed
+exit=3
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261228150709
+**********************
+**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261228150751
+Имя пользователя: ERNATSERIKBAY\ernat
+Запуск от имени пользователя: ERNATSERIKBAY\ernat
+Имя конфигурации: 
+Компьютер: ERNATSERIKBAY (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 876
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл evidence\session-windows.txt
+=== Admin Tool ===
+1) Disk    - Disk usage
+2) Users   - Who is logged on
+3) Check   - Show one account and its groups
+4) NewUser - Onboard a new employee
+
+Name           Used (GB)     Free (GB) Provider      Root                                                                                                                                          CurrentLocation
+----           ---------     --------- --------      ----                                                                                                                                          ---------------
+C                 347.97        127.85 FileSystem    C:\                                                                                                                  Users\ernat\lab\labs\lab11-12-onboarding
+
+
+PS C:\Users\ernat\lab\labs\lab11-12-onboarding> .\scripts\tool.ps1 -Action Disk
+Stop-Transcript
+
+Name           Used (GB)     Free (GB) Provider      Root                                                                                                                                          CurrentLocation
+----           ---------     --------- --------      ----                                                                                                                                          ---------------
+C                 347.97        127.85 FileSystem    C:\                                                                                                                  Users\ernat\lab\labs\lab11-12-onboarding
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261228150805
+**********************
