@@ -1,0 +1,19 @@
+﻿Proves: Build-StaffReport.ps1 runs cleanly on a different machine (DESKTOP-LH16F0S, user ernat) with no hardcoded paths.
+Date: 2026-12-28T06:15:42.3733348-08:00
+
+PS> .\Build-StaffReport.ps1 -InputPath .\staff-raw.csv -OutputDir .\out
+=== Staff Report Summary ===
+Rows in              : 47
+Duplicates removed   : 5
+Clean records        : 38
+Flagged unrepairable : 4
+Clean CSV            : .\out\staff-clean.csv
+HTML Report          : .\out\staff-report.html
+exit=0
+
+Output files:
+
+Name              Length
+----              ------
+staff-clean.csv     5241
+staff-report.html   9605
