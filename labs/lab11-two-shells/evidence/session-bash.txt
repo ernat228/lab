@@ -1,0 +1,82 @@
+$ ./scripts/tool.sh  (input: 1)
+=== Lab 11 Admin Tool ===
+1) disk  - Disk space usage
+2) files - Top 10 largest files by path
+3) logs  - Last 20 journal entries
+4) users - Who is logged on
+Choose entry (1-4 or disk/files/logs/users): Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              319M  1.4M  318M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  4.5G  4.8G  49% /
+tmpfs                              798M     0  798M   0% /dev/shm
+tmpfs                              798M     0  798M   0% /tmp
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/sda2                          1.7G  188M  1.4G  12% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              160M  8.0K  160M   1% /run/user/1000
+
+$ ./scripts/tool.sh -h
+Usage:
+  ./tool.sh                     Show interactive menu
+  ./tool.sh 1 | disk            Show disk space usage
+  ./tool.sh 2 | files <path>    Show top 10 largest files under <path>
+  ./tool.sh 3 | logs            Show last 20 journal entries
+  ./tool.sh 4 | users           Show currently logged-on users/sessions
+  ./tool.sh -h | --help         Show this help
+
+$ ./scripts/tool.sh 1
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              319M  1.4M  318M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  9.8G  4.5G  4.8G  49% /
+tmpfs                              798M     0  798M   0% /dev/shm
+tmpfs                              798M     0  798M   0% /tmp
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+/dev/sda2                          1.7G  188M  1.4G  12% /boot
+none                               1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none                               1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                              160M  8.0K  160M   1% /run/user/1000
+
+$ ./scripts/tool.sh files /var/log
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/user-1000@36ad4dedd06749bcb972772606489cef-0000000000005b48-0006611ad1b77b4c.journal
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/user-1000@36ad4dedd06749bcb972772606489cef-00000000000012d7-00065e21f6030476.journal
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/user-1000@36ad4dedd06749bcb972772606489cef-00000000000008f9-00065e2173f6a945.journal
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/user-1000@0006611ad1b77d32-074e84a7ebfdb2f4.journal~
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/user-1000.journal
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/system@36ad4dedd06749bcb972772606489cef-0000000000005255-0006611acf1a18e1.journal
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/system@36ad4dedd06749bcb972772606489cef-0000000000000001-00065e216775fc5c.journal
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/system@0006611acf86503e-4ff994cbc54d31b8.journal~
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/system@00065f3a370c4dc0-38a8a7b2eedd8373.journal~
+     8388608 bytes  /var/log/journal/56dabfe6a1324ac5b0f6ca9425ee9c36/system.journal
+
+$ ./scripts/tool.sh 3
+Dec 28 11:20:00 lab01 systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 28 11:20:00 lab01 systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 28 11:22:11 lab01 kernel: e1000: ens33 NIC Link is Down
+Dec 28 11:22:11 lab01 systemd-networkd[1013]: ens33: Lost carrier
+Dec 28 11:22:11 lab01 systemd-networkd[1013]: ens33: DHCP lease lost
+Dec 28 11:22:16 lab01 kernel: e1000: ens33 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: None
+Dec 28 11:22:16 lab01 systemd-networkd[1013]: ens33: Gained carrier
+Dec 28 11:22:16 lab01 systemd-networkd[1013]: ens33: DHCPv4 address 192.168.44.129/24, gateway 192.168.44.2 acquired from 192.168.44.254
+Dec 28 11:23:40 lab01 systemd[1]: apt-daily.service: Deactivated successfully.
+Dec 28 11:23:40 lab01 systemd[1]: Finished apt-daily.service - Daily apt download activities.
+Dec 28 11:23:40 lab01 systemd[1]: apt-daily.service: Consumed 2min 3.835s CPU time over 4min 28.067s wall clock time, 186.3M memory peak.
+Dec 28 11:24:20 lab01 PackageKit[4065]: daemon quit
+Dec 28 11:24:20 lab01 systemd[1]: packagekit.service: Deactivated successfully.
+Dec 28 11:30:12 lab01 systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 28 11:30:12 lab01 systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 28 11:30:12 lab01 systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 28 11:36:53 lab01 sshd-session[4251]: Accepted password for ernat from 192.168.44.1 port 61016 ssh2
+Dec 28 11:36:53 lab01 sshd-session[4251]: pam_unix(sshd:session): session opened for user ernat(uid=1000) by ernat(uid=0)
+Dec 28 11:36:53 lab01 systemd-logind[1223]: New session '17' of user 'ernat' with class 'user' and type 'tty'.
+Dec 28 11:36:53 lab01 systemd[1]: Started session-17.scope - Session 17 of User ernat.
+
+$ ./scripts/tool.sh users
+Active sessions (loginctl):
+SESSION  UID USER  SEAT  LEADER CLASS   TTY  IDLE SINCE
+      1 1000 ernat seat0 1291   user    tty1 yes  1h 3min ago
+     17 1000 ernat -     4251   user    -    no   -
+      2 1000 ernat -     2604   manager -    no   -
+
+3 sessions listed.

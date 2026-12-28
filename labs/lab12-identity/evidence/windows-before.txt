@@ -1,0 +1,105 @@
+﻿=== Local Users (BEFORE) ===
+
+Name               Enabled PasswordRequired PasswordLastSet     
+----               ------- ---------------- ---------------     
+dabenova              True            False                     
+DefaultAccount       False            False                     
+ernat                 True             True 12/3/2025 2:53:46 PM
+WDAGUtilityAccount   False             True 12/3/2025 4:24:40 PM
+WsiAccount           False            False 6/10/2026 8:31:24 PM
+Администратор        False             True                     
+Гость                False            False                     
+
+
+=== Local Groups & Members (BEFORE) ===
+== staff
+ernatserikbay\dabenova
+== __vmware__
+== IIS_IUSRS
+NT AUTHORITY\IUSR
+== Администраторы
+ERNATSERIKBAY\ernat
+ernatserikbay\Администратор
+== Администраторы Hyper-V
+== Владельцы устройства
+== Гости
+ernatserikbay\Гость
+== Криптографические операторы
+== Операторы архива
+== Операторы настройки сети
+== Операторы оборудования пользовательского режима
+== Операторы помощи по контролю учетных записей
+== Опытные пользователи
+== Пользователи
+ernatserikbay\dabenova
+ERNATSERIKBAY\ernat
+ernatserikbay\WsiAccount
+NT AUTHORITY\ИНТЕРАКТИВНЫЕ
+NT AUTHORITY\Прошедшие проверку
+== Пользователи DCOM
+== Пользователи OpenSSH
+== Пользователи агентов
+== Пользователи журналов производительности
+== Пользователи системного монитора
+== Пользователи удаленного рабочего стола
+== Пользователи удаленного управления
+== Репликатор
+== Управляемая системой группа учетных записей
+ernatserikbay\DefaultAccount
+== Читатели журнала событий
+=== C:\Users ACLs (BEFORE) ===
+C:\Users\All Users NT AUTHORITY\СИСТЕМА:(OI)(CI)(F)
+                   BUILTIN\Администраторы:(OI)(CI)(F)
+                   СОЗДАТЕЛЬ-ВЛАДЕЛЕЦ:(OI)(CI)(IO)(F)
+                   BUILTIN\Пользователи:(OI)(CI)(RX)
+                   BUILTIN\Пользователи:(CI)(WD,AD,WEA,WA)
+
+C:\Users\Default NT AUTHORITY\СИСТЕМА:(OI)(CI)(F)
+                 BUILTIN\Администраторы:(OI)(CI)(F)
+                 BUILTIN\Пользователи:(RX)
+                 BUILTIN\Пользователи:(OI)(CI)(IO)(GR,GE)
+                 Все:(RX)
+                 Все:(OI)(CI)(IO)(GR,GE)
+                 S-1-15-3-65536-4045685566-1323397456-4055816110-285687253-194181-4019357623-1925838800-191844675:(S,RD,X)
+
+C:\Users\Default User Все:(DENY)(RD)
+                      Все:(RX)
+                      NT AUTHORITY\СИСТЕМА:(F)
+                      BUILTIN\Администраторы:(F)
+
+C:\Users\desktop.ini BUILTIN\Администраторы:(F)
+                     NT AUTHORITY\СИСТЕМА:(F)
+                     BUILTIN\Пользователи:(RX)
+                     ЦЕНТР ПАКЕТОВ ПРИЛОЖЕНИЙ\ВСЕ ПАКЕТЫ ПРИЛОЖЕНИЙ:(RX)
+                     NT AUTHORITY\СИСТЕМА:(I)(F)
+                     BUILTIN\Администраторы:(I)(F)
+                     BUILTIN\Пользователи:(I)(RX)
+                     Все:(I)(RX)
+
+C:\Users\ernat NT AUTHORITY\СИСТЕМА:(OI)(CI)(F)
+               BUILTIN\Администраторы:(OI)(CI)(F)
+               ERNATSERIKBAY\ernat:(OI)(CI)(F)
+               S-1-15-3-65536-599108337-2355189375-1353122160-3480128286-3345335107-485756383-4087318168-230526575:(S,X)
+
+C:\Users\Public BUILTIN\Администраторы:(OI)(CI)(F)
+                СОЗДАТЕЛЬ-ВЛАДЕЛЕЦ:(OI)(CI)(IO)(F)
+                NT AUTHORITY\СИСТЕМА:(OI)(CI)(F)
+                NT AUTHORITY\ИНТЕРАКТИВНЫЕ:(OI)(CI)(IO)(M,DC)
+                NT AUTHORITY\ИНТЕРАКТИВНЫЕ:(RX,WD,AD)
+                NT AUTHORITY\СЛУЖБА:(OI)(CI)(IO)(M,DC)
+                NT AUTHORITY\СЛУЖБА:(RX,WD,AD)
+                NT AUTHORITY\ПАКЕТНЫЕ ФАЙЛЫ:(OI)(CI)(IO)(M,DC)
+                NT AUTHORITY\ПАКЕТНЫЕ ФАЙЛЫ:(RX,WD,AD)
+
+C:\Users\WsiAccount NT AUTHORITY\СИСТЕМА:(OI)(CI)(F)
+                    BUILTIN\Администраторы:(OI)(CI)(F)
+                    ernatserikbay\WsiAccount:(OI)(CI)(F)
+                    S-1-15-3-65536-599108337-2355189375-1353122160-3480128286-3345335107-485756383-4087318168-230526575:(S,X)
+
+C:\Users\Все пользователи NT AUTHORITY\СИСТЕМА:(OI)(CI)(F)
+                          BUILTIN\Администраторы:(OI)(CI)(F)
+                          СОЗДАТЕЛЬ-ВЛАДЕЛЕЦ:(OI)(CI)(IO)(F)
+                          BUILTIN\Пользователи:(OI)(CI)(RX)
+                          BUILTIN\Пользователи:(CI)(WD,AD,WEA,WA)
+
+Успешно обработано 8 файлов; не удалось обработать 0 файлов

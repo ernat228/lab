@@ -1,0 +1,124 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261228161648
+Имя пользователя: ERNATSERIKBAY\ernat
+Запуск от имени пользователя: ERNATSERIKBAY\ernat
+Имя конфигурации: 
+Компьютер: ERNATSERIKBAY (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 876
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл .\evidence\session-powershell.txt
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1
+=== Lab 11 Admin Tool ===
+1) Disk  - Disk space usage
+2) Files - Top 10 largest files by path
+3) Logs  - Last 20 System log entries
+4) Users - Who is logged on
+
+Name Used (GB) Free (GB) Root
+---- --------- --------- ----
+C       347.77    128.05 C:\
+
+
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action 1
+
+Name Used (GB) Free (GB) Root
+---- --------- --------- ----
+C       347.77    128.05 C:\
+
+
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action Files -Path C:\Users\ernat\lab
+
+Name                        Length DirectoryName
+----                        ------ -------------
+teardown-annotated.jpg.jpg 2444626 C:\Users\ernat\lab\lab03-teardown\evidence\manual-figures
+opens-correctly.png        1680481 C:\Users\ernat\lab\lab05-encoding\evidence
+host-memory-after.png       205183 C:\Users\ernat\lab\lab02-windows-vm\evidence
+host-memory-before.png      198260 C:\Users\ernat\lab\lab02-windows-vm\evidence
+snapshot-list.png.png       183010 C:\Users\ernat\lab\Lab01-first-vm
+broken.png.png              181833 C:\Users\ernat\lab\Lab01-first-vm
+ch16.png                    169849 C:\Users\ernat\lab\lab07-cli-dojo\evidence\screenshots
+htop.png                     57162 C:\Users\ernat\lab\lab06-processes\evidence
+02-disk-settings.png         49630 C:\Users\ernat\lab\ticket1-vm-build-doc\evidence
+03-network-adapter.png       46845 C:\Users\ernat\lab\ticket1-vm-build-doc\evidence
+
+
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action 3
+
+TimeCreated              Id LevelDisplayName ProviderName                       Message
+-----------              -- ---------------- ------------                       -------
+12/28/2026 4:01:19 PM 10016 Предупреждение   Microsoft-Windows-DistributedCOM   Параметры разрешений для конкретного приложения не дают разрешения Локально Активация для приложения COM-сервера с CLSID
+                                                                                {2593F8B9-4EAF-457C-B68A-50F6B8EA6B54}
+                                                                                 и APPID
+                                                                                {15C20B67-12E7-4BB6-92BB-7AFF07997402}
+                                                                                 пользователю ernatserikbay\ernat с ИД безопасности (S-1-5-21-254941139-2912230887-3691534761-1001) и адресом LocalHost (с
+                                                                                использованием LRPC), выполняемого в контейнере приложения Claude_20.3155.2.0_x64__pzs8sxrjxfjjc с ИД безопасности (Недоступно).
+                                                                                Это разрешение безопасности можно изменить с помощью средства администрирования служб компонентов.
+12/28/2026 3:31:14 PM  7040 Сведения         Service Control Manager            Тип запуска службы "IsolationSession" был изменен с "Автоматически" на "Вручную".
+12/28/2026 3:30:45 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте \??\C:\Users\ernat\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\Settings\settings.dat очищен; обновлено
+                                                                                разделов: 1; создано измененных страниц: 1.
+12/28/2026 3:30:44 PM  7040 Сведения         Service Control Manager            Тип запуска службы "IsolationSession" был изменен с "Вручную" на "Автоматически".
+12/28/2026 3:30:44 PM  7045 Сведения         Service Control Manager            В системе установлена служба.
+
+                                                                                Имя службы:  Claude
+                                                                                Имя файла службы:  "C:\Program Files\WindowsApps\Claude_20.3155.2.0_x64__pzs8sxrjxfjjc\app\resources\cowork-svc.exe"
+                                                                                Тип службы:  служба режима пользователя
+                                                                                Тип запуска службы:  Автоматически
+                                                                                Учетная запись службы:  LocalSystem
+12/28/2026 3:30:44 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте
+                                                                                \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Claude_20.3155.2.0_x64__pzs8sxrjxfjjc\ActivationStore.dat очищен;
+                                                                                обновлено разделов: 0; создано измененных страниц: 0.
+12/28/2026 3:30:41 PM  7040 Сведения         Service Control Manager            Тип запуска службы "Claude" был изменен с "Автоматически" на "отключена".
+12/28/2026 3:27:00 PM  7040 Сведения         Service Control Manager            Тип запуска службы "Установщик модулей Windows" был изменен с "Автоматически" на "Вручную".
+12/28/2026 3:22:41 PM  7040 Сведения         Service Control Manager            Тип запуска службы "Установщик модулей Windows" был изменен с "Вручную" на "Автоматически".
+12/28/2026 3:20:38 PM  7040 Сведения         Service Control Manager            Тип запуска службы "IsolationSession" был изменен с "Автоматически" на "Вручную".
+12/28/2026 3:20:08 PM  7040 Сведения         Service Control Manager            Тип запуска службы "IsolationSession" был изменен с "Вручную" на "Автоматически".
+12/28/2026 3:17:46 PM  7040 Сведения         Service Control Manager            Тип запуска службы "Фоновая интеллектуальная служба передачи (BITS)" был изменен с "Автоматически" на "Вручную".
+12/28/2026 3:15:17 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте \??\C:\Users\ernat\AppData\Local\Packages\Microsoft.ScreenSketch_8wekyb3d8bbwe\Settings\settings.dat
+                                                                                очищен; обновлено разделов: 2; создано измененных страниц: 1.
+12/28/2026 3:15:17 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте
+                                                                                \??\C:\Users\ernat\AppData\Local\Packages\Microsoft.ScreenSketch_8wekyb3d8bbwe\SystemAppData\Helium\UserClasses.dat очищен;
+                                                                                обновлено разделов: 5; создано измененных страниц: 3.
+12/28/2026 3:15:17 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте
+                                                                                \??\C:\Users\ernat\AppData\Local\Packages\Microsoft.ScreenSketch_8wekyb3d8bbwe\SystemAppData\Helium\User.dat очищен; обновлено
+                                                                                разделов: 7; создано измененных страниц: 1.
+12/28/2026 3:10:21 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте
+                                                                                \??\C:\Users\ernat\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\SystemAppData\Helium\UserClasses.dat очищен;
+                                                                                обновлено разделов: 2; создано измененных страниц: 1.
+12/28/2026 3:10:21 PM    16 Сведения         Microsoft-Windows-Kernel-General   Журнал доступа в кусте
+                                                                                \??\C:\Users\ernat\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\SystemAppData\Helium\User.dat очищен; обновлено
+                                                                                разделов: 7; создано измененных страниц: 1.
+12/28/2026 3:06:23 PM   114 Сведения         Microsoft-Windows-HttpService      URL-адрес (http://*:2869/upnp/eventing/) удален из группы URL-адресов (0xFE00000420000003). Идентификатор процесса 0x3588 путь к
+                                                                                исполняемому файлу \Device\HarddiskVolume3\Windows\System32\svchost.exe, пользовательский S-1-5-19
+12/28/2026 3:04:11 PM     2 Сведения         Microsoft-Windows-IsolatedUserMode Secure Trustlet Id 0 and Pid 0 stopped with status STATUS_SUCCESS.
+12/28/2026 3:04:10 PM   113 Сведения         Microsoft-Windows-HttpService      Попытка добавить URL-адрес (http://*:2869/upnp/eventing/) в группу URL-адресов (0xFE00000420000003). Состояние: 0x0.
+                                                                                Идентификатор процесса 0x3588 путь к исполняемому файлу \Device\HarddiskVolume3\Windows\System32\svchost.exe, пользовательский
+                                                                                S-1-5-19
+
+
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action Users
+ ПОЛЬЗОВАТЕЛЬ          СЕАНС              ID  СТАТУС  БЕЗДЕЙСТВ. ВРЕМЯ ВХОДА
+>ernat                 console             1  Активно   отсутствует 25.12.2026 14:39
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action Files; "exit=$LASTEXITCODE"
+tool.ps1: give a directory path, for example: .\tool.ps1 -Action Files -Path C:\Windows\Temp
+exit=2
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action Files -Path C:\NoSuchFolder123; "exit=$LASTEXITCODE"
+tool.ps1: directory 'C:\NoSuchFolder123' does not exist or is not a folder
+exit=2
+PS C:\Users\ernat\lab\labs\lab11-two-shells> .\scripts\tool.ps1 -Action nope; "exit=$LASTEXITCODE"
+tool.ps1: 'nope' is not a valid entry. Use 1-4 or Disk, Files, Logs, Users.
+exit=2
+PS C:\Users\ernat\lab\labs\lab11-two-shells> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261228161655
+**********************

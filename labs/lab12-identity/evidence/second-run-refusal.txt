@@ -1,0 +1,16 @@
+﻿=== Windows PowerShell Second Run Refusal ===
+PS> .\scripts\onboard.ps1 -UserName akenzhe
+
+exit=3
+
+=== Windows Bad Input Refusal ===
+PS> .\scripts\onboard.ps1 -UserName 1bad
+
+exit=2
+
+
+
+=== Ubuntu Bash Second Run Refusal ===
+$ sudo ./scripts/onboard.sh akenzhe
+onboard.sh: account 'akenzhe' already exists - nothing changed
+exit=3
