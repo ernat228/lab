@@ -44,7 +44,7 @@ Make sure the script is executable (`chmod +x scripts/tool.sh`):
 
 ## Shell Reflection
 
-TODO_REFLECTION
+For me, finding the top 10 largest files was much easier in PowerShell because `Get-ChildItem` works with objects, so I could just sort by `Length` and take the first 10 without worrying about spaces in filenames. In Bash, doing the same thing with `find`, `sort`, and `awk` took more trial and error, especially because using `head` with `set -Eeuo pipefail` can cause pipe errors and I had to hide permission-denied messages from `find`. On the other hand, checking disk space and logs felt simpler and shorter in Bash: `df -h` and `journalctl -n 20 --no-pager` gave readable output right away, while in PowerShell I had to manually convert bytes to GB using `[math]::Round` and format the event log table. Checking logged-on users was a bit annoying in both, especially on Linux where `who` came back empty, so I had to add a fallback to `loginctl` and a message so the script wouldn't just stay silent.
 
 ## What Did Not Work the First Time
 
@@ -52,3 +52,4 @@ TODO_REFLECTION
 - **`trap ERR` inside Bash functions and `SIGPIPE` with `pipefail`:** Using `set -euo pipefail` without `-E` (`errtrace`) prevented `trap` from firing inside functions, and piping `sort` into `head -n 10` under `pipefail` risked non-zero exit codes when `head` closed the pipe early. Switching to `set -Eeuo pipefail` and `awk 'NR<=10'` fixed both issues.
 - **Silent `users` output on Linux:** `who` returned empty output when no TTY login was registered, leaving the user with blank output. Adding a fallback to `loginctl list-sessions` plus an explicit message solved the silent behavior.
 - **Menu number input & terminal control characters:** The earlier menu displayed `1)`-`4)` but only accepted text names, and `script` recorded raw ANSI escape sequences. Both scripts now accept `1`-`4` as well as names, and Bash evidence was captured cleanly with `tee`.
+
