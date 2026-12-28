@@ -1,19 +1,19 @@
 ﻿=== Windows PowerShell (tool.ps1) Bad Input Handling ===
 
 PS> .\scripts\tool.ps1 -Action nope
-
+tool.ps1: 'nope' is not a valid entry. Use 1-4 or Disk, Files, Logs, Users.
 exit=2
 
 PS> .\scripts\tool.ps1 -Action 9
-
+tool.ps1: '9' is not a valid entry. Use 1-4 or Disk, Files, Logs, Users.
 exit=2
 
 PS> .\scripts\tool.ps1 -Action Files
-
+tool.ps1: give a directory path, for example: .\tool.ps1 -Action Files -Path C:\Windows\Temp
 exit=2
 
 PS> .\scripts\tool.ps1 -Action Files -Path C:\NoSuchFolder123
-
+tool.ps1: directory 'C:\NoSuchFolder123' does not exist or is not a folder
 exit=2
 
 === Ubuntu Bash (tool.sh) Bad Input Handling ===
@@ -47,3 +47,4 @@ exit=2
 $ ./scripts/tool.sh files /no/such/folder123
 tool.sh: directory '/no/such/folder123' does not exist or is not a folder
 exit=2
+

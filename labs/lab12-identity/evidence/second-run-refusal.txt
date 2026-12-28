@@ -1,16 +1,15 @@
 ﻿=== Windows PowerShell Second Run Refusal ===
 PS> .\scripts\onboard.ps1 -UserName akenzhe
-
+onboard.ps1: account 'akenzhe' already exists - nothing changed
 exit=3
 
 === Windows Bad Input Refusal ===
 PS> .\scripts\onboard.ps1 -UserName 1bad
-
+onboard.ps1: user name must be 3-16 lowercase letters or digits starting with a letter, got '1bad'
 exit=2
-
-
 
 === Ubuntu Bash Second Run Refusal ===
 $ sudo ./scripts/onboard.sh akenzhe
 onboard.sh: account 'akenzhe' already exists - nothing changed
 exit=3
+
