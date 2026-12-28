@@ -1,0 +1,5 @@
+﻿Proves: Passing a non-existent input path prints a clear error message without a stack trace and exits with non-zero code (1).
+
+PS> .\Build-StaffReport.ps1 -InputPath .\input\does-not-exist.csv -OutputDir .\output
+Build-StaffReport.ps1: Input file not found: .\input\does-not-exist.csv
+exit=1
